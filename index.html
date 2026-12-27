@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanchita's Secret Reward 🎁</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #090018, #220044, #08001c);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 22px;
+    padding: 27px 20px;
+    text-align: center;
+    box-shadow: 0 0 30px #9b00ff55;
+}
+
+h1 {
+    color: #ffcc33;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #ffca48;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #eee;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.emoji {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+button {
+    background: linear-gradient(90deg, #ff006a, #8b00ff);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 30px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+.question {
+    text-align: left;
+    margin: 20px 0;
+}
+
+.question h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #ffdc74;
+}
+
+.option {
+    display: block;
+    padding: 12px;
+    margin: 8px 0;
+    background: #ffffff12;
+    border: 1px solid #ffffff30;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.option:has(input:checked) {
+    background: #a000ff55;
+    border-color: #d68aff;
+}
+
+.option input {
+    margin-right: 9px;
+}
+
+.hidden {
+    display: none;
+}
+
+.progress {
+    height: 7px;
+    background: #ffffff22;
+    border-radius: 10px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #ffcc33;
+    transition: 0.3s;
+}
+
+.prize-img {
+    width: 100%;
+    border-radius: 15px;
+    margin: 15px 0;
+    border: 2px solid #ffcc33;
+}
+
+audio {
+    width: 100%;
+    margin: 15px 0;
+}
+
+.creator {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #bbb;
+}
+
+.creator a {
+    color: #ffcc33;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.small {
+    font-size: 12px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- WELCOME SCREEN -->
+<div id="welcome">
+
+    <div class="emoji">🎮🔥</div>
+
+    <h1>SANCHITA'S ZONE</h1>
+
+    <p>
+        Hey Sanchita! 😎<br>
+        Welcome to your special Free Fire challenge!
+        <br><br>
+        Tumhare liye ek special surprise hai.
+        Lekin pehle kuch questions ke answers dene honge! 😂
+    </p>
+
+    <button onclick="startQuiz()">LET'S START 🚀</button>
+
+</div>
+
+
+<!-- QUIZ SCREEN -->
+<div id="quiz" class="hidden">
+
+    <h2>FREE FIRE QUIZ 🎯</h2>
+
+    <p>Let's check your Free Fire knowledge!</p>
+
+    <div class="progress">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <h3>1. Favourite Free Fire Gun? 🔫</h3>
+
+            <label class="option">
+                <input type="radio" name="gun" value="MP40">
+                MP40
+            </label>
+
+            <label class="option">
+                <input type="radio" name="gun" value="M1887">
+                M1887
+            </label>
+
+            <label class="option">
+                <input type="radio" name="gun" value="AK47">
+                AK47
+            </label>
+
+            <label class="option">
+                <input type="radio" name="gun" value="UMP">
+                UMP
+            </label>
+        </div>
+
+
+        <div class="question">
+            <h3>2. Favourite Free Fire Character? 🦸</h3>
+
+            <label class="option">
+                <input type="radio" name="character" value="Alok">
+                Alok
+            </label>
+
+            <label class="option">
+                <input type="radio" name="character" value="Kelly">
+                Kelly
+            </label>
+
+            <label class="option">
+                <input type="radio" name="character" value="Chrono">
+                Chrono
+            </label>
+
+            <label class="option">
+                <input type="radio" name="character" value="Dimitri">
+                Dimitri
+            </label>
+        </div>
+
+
+        <div class="question">
+            <h3>3. Best Free Fire Map? 🗺️</h3>
+
+            <label class="option">
+                <input type="radio" name="map" value="Bermuda">
+                Bermuda
+            </label>
+
+            <label class="option">
+                <input type="radio" name="map" value="Purgatory">
+                Purgatory
+            </label>
+
+            <label class="option">
+                <input type="radio" name="map" value="Kalahari">
+                Kalahari
+            </label>
+
+            <label class="option">
+                <input type="radio" name="map" value="Alpine">
+                Alpine
+            </label>
+        </div>
+
+
+        <div class="question">
+            <h3>4. Best Free Fire Pet? 🐾</h3>
+
+            <label class="option">
+                <input type="radio" name="pet" value="Dreki">
+                Dreki
+            </label>
+
+            <label class="option">
+                <input type="radio" name="pet" value="Mr Waggor">
+                Mr. Waggor
+            </label>
+
+            <label class="option">
+                <input type="radio" name="pet" value="Falco">
+                Falco
+            </label>
+
+            <label class="option">
+                <input type="radio" name="pet" value="Poring">
+                Poring
+            </label>
+        </div>
+
+        <button type="button" onclick="submitQuiz()">
+            SUBMIT ANSWERS 💥
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- COMPLIMENT SCREEN -->
+<div id="compliment" class="hidden">
+
+    <div class="emoji">👑😂</div>
+
+    <h1>CONGRATULATIONS SANCHITA!</h1>
+
+    <p>
+        Wahhh Sanchita! 😂❤️
+        <br><br>
+
+        Tum Free Fire ki Queen ho!
+        <br><br>
+
+        Tumhari personality itni dangerous hai
+        ki enemy bhi tumhe dekhkar khud hi lobby
+        mein wapas chala jaaye! 🤣
+        <br><br>
+
+        Tumhari smile = 100 Diamonds 💎
+        <br>
+        Tumhara attitude = Grandmaster 👑
+        <br>
+        Tumhara gameplay = 0-7 SPECIALIST 😂
+        <br><br>
+
+        Aur tumhari noobness ka koi jawab nahi! 🤣
+    </p>
+
+    <button onclick="claimPrize()">
+        🎁 CLAIM YOUR PRIZE 🎁
+    </button>
+
+</div>
+
+
+<!-- FINAL PRIZE SCREEN -->
+<div id="prize" class="hidden">
+
+    <div class="emoji">🎉🤣🎁</div>
+
+    <h1>YOUR PRIZE IS HERE!</h1>
+
+    <h2>0-7 KI QUEEN 👑</h2>
+
+    <p>
+        Sanchita ji, aapka special gift aa gaya!
+        😂😂
+        <br>
+        Headphones laga lo aur enjoy karo!
+    </p>
+
+    <img
+        src="Sanchita123jpg.jpg"
+        alt="Sanchita Surprise"
+        class="prize-img"
+    >
+
+    <h2>🎵 SPECIAL SONG FOR YOU 🎵</h2>
+
+    <audio id="funnySong" controls>
+        <source src="0-7_ki_queen.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <p>
+        😂 0-7 ki Queen zindabad!
+        <br>
+        Noobdi Noobdi Sanchita!
+        <br>
+        Ghop Ghop! 🤣
+    </p>
+
+    <button onclick="replaySong()">
+        🔁 PLAY SONG AGAIN
+    </button>
+
+    <p class="small">
+        Made with love and unlimited trolling ❤️
+    </p>
+
+</div>
+
+
+<!-- CREATOR CREDIT -->
+<div class="creator">
+    Created by
+    <a href="https://www.instagram.com/be.like_sahil?avpt=MTF3eWhrZ3o1NWdzeQ=="
+       target="_blank" rel="noopener noreferrer">
+       @be.like_sahil
+    </a>
+    ❤️
+</div>
+
+</div>
+
+
+<script>
+
+function startQuiz() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+}
+
+function submitQuiz() {
+
+    const form = document.getElementById("quizForm");
+
+    const answers = ["gun", "character", "map", "pet"];
+
+    for (let question of answers) {
+        if (!form.querySelector('input[name="' + question + '"]:checked')) {
+            alert("Arey Sanchita! Sab questions ka answer do 😂");
+            return;
+        }
+    }
+
+    document.getElementById("progress").style.width = "100%";
+
+    document.getElementById("quiz").classList.add("hidden");
+
+    document.getElementById("compliment").classList.remove("hidden");
+}
+
+function claimPrize() {
+
+    document.getElementById("compliment").classList.add("hidden");
+
+    document.getElementById("prize").classList.remove("hidden");
+
+    const song = document.getElementById("funnySong");
+
+    song.currentTime = 0;
+
+    song.play().catch(() => {
+        alert("Prize unlocked! Press PLAY to listen to your special song 😂");
+    });
+
+}
+
+function replaySong() {
+
+    const song = document.getElementById("funnySong");
+
+    song.currentTime = 0;
+    song.play();
+
+}
+
+</script>
+
+</body>
+</html>
